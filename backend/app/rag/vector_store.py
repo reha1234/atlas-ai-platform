@@ -1,5 +1,7 @@
 from dataclasses import dataclass
 
+from urllib.parse import urlparse
+
 import chromadb
 from chromadb.config import Settings
 
@@ -39,10 +41,10 @@ class VectorStore:
     @property
     def client(self) -> chromadb.HttpClient:
         if self._client is None:
-            self._client = chromadb.HttpClient(
-                host=settings.chroma_host.split(":")[1].strip("/"),
-                port=int(settings.chroma_host.split(":")[2]),
-            )
+            parsed = urlparse(settings.chroma_host)
+            host = parsed.hostname or "localhost"
+            port = parsed.port or 8000
+            self._client = chromadb.HttpClient(host=host, port=port)
         return self._client
 
     @property

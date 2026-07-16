@@ -42,3 +42,21 @@ INSERT INTO employees (name, department, position, salary, hire_date) VALUES
     ('Ian Gray', 'Finance', 'Financial Analyst', 65000.00, '2022-05-18'),
     ('Jane Doe', 'Finance', 'Finance Manager', 90000.00, '2021-09-01')
 ON CONFLICT DO NOTHING;
+
+-- Sales table for business analytics (Single Source of Truth)
+CREATE TABLE IF NOT EXISTS sales (
+    id SERIAL PRIMARY KEY,
+    quarter VARCHAR(10) NOT NULL,
+    year INTEGER NOT NULL,
+    total_amount DECIMAL(15, 2) NOT NULL,
+    region VARCHAR(50) NOT NULL
+);
+
+INSERT INTO sales (quarter, year, total_amount, region) VALUES
+    ('Q1', 2026, 45200000000.00, 'Jakarta'),
+    ('Q1', 2026, 23100000000.00, 'Surabaya'),
+    ('Q2', 2026, 48900000000.00, 'Jakarta'),
+    ('Q2', 2026, 25700000000.00, 'Surabaya'),
+    ('Q3', 2026, 52100000000.00, 'Jakarta'),
+    ('Q4', 2026, 58300000000.00, 'Jakarta')
+ON CONFLICT DO NOTHING;

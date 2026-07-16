@@ -2,6 +2,7 @@ from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel
 
 from app.services.analytics_service import AnalyticsService
+from app.services.sales_service import SalesService
 
 router = APIRouter(prefix="/analytics", tags=["Analytics"])
 
@@ -68,3 +69,33 @@ def get_employees_by_department(department: str) -> list[EmployeeResponse]:
             detail=f"No employees found in department: {department}",
         )
     return [EmployeeResponse(**e) for e in employees]
+
+
+class SalesRegionResponse(BaseModel):
+    region: str
+    total_amount: float
+
+
+class SalesQuarterResponse(BaseModel):
+    quarter: str
+    year: int
+    total_amount: float
+    regions: list[SalesRegionResponse]
+
+
+@router.get(
+    "/sales/{quarter}/{year}",
+    response_model=SalesQuarterResponse,
+    summary="Get sales data for a quarter",
+)
+def get_quarter_sales(quarter: str, year: int) -> SalesQuarterResponse:
+    service = SalesService()
+    data = service.get_quarter_sales(quarter.upper(), year)
+    return SalesQuarterResponse(
+        quarter=data.quarter,
+        year=data.year,
+        total_amount=data.total_amount,
+        regions=[
+            SalesRegionResponse(**r) for r in data.regions
+        ],
+    )

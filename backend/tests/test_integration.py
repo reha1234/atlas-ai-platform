@@ -150,3 +150,13 @@ def test_analytics_department_employees():
     if employees:
         assert "name" in employees[0]
         assert "salary" in employees[0]
+
+
+def test_sales_quarter_endpoint():
+    response = client.get("/analytics/sales/Q1/2026")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["quarter"] == "Q1"
+    assert data["year"] == 2026
+    assert data["total_amount"] > 0
+    assert len(data["regions"]) >= 1

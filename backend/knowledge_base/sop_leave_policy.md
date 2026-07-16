@@ -1,10 +1,11 @@
-# Standard Operating Procedure: Leave Policy
+# Standard Operating Procedure: Leave Policy (Kebijakan Cuti)
 
 ## Overview
 
-This document outlines the leave policy for all Atlas employees.
+This document outlines the leave policy (kebijakan cuti) for all Atlas employees.
+Dokumen ini menjelaskan prosedur pengajuan cuti dan hak cuti karyawan.
 
-## Annual Leave
+## Annual Leave (Cuti Tahunan)
 
 - All full-time employees are entitled to **20 days** of annual leave per year.
 - Leave must be requested at least **7 days** in advance through the HR portal.
@@ -27,12 +28,14 @@ This document outlines the leave policy for all Atlas employees.
 - Up to **3 days** per incident for family emergencies.
 - Manager notification required within **24 hours**.
 
-## Approval Process
+## Approval Process (Prosedur Pengajuan Cuti)
 
-1. Submit request via HR portal.
+Prosedur pengajuan cuti di Atlas:
+
+1. Submit request via HR portal (portal HRIS) — minimal H-3 sebelum tanggal cuti.
 2. Direct manager reviews within **2 business days**.
 3. HR confirms and updates payroll system.
-4. Employee receives email confirmation.
+4. Employee receives **email confirmation** — cuti dianggap approved setelah email diterima.
 
 ## Contact
 

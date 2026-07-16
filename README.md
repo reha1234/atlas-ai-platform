@@ -33,7 +33,7 @@ User → Next.js Frontend → FastAPI Backend
 External AI Agent → MCP Server → FastAPI Backend (same APIs)
 ```
 
-See [docs/architecture.md](./docs/architecture.md) for full technical design.
+See [docs/architecture.md](./docs/architecture.md) for full technical design. Additional docs: [API](./docs/api.md) · [Database](./docs/database.md) · [Deployment](./docs/deployment.md)
 
 ## Project Structure
 
@@ -43,7 +43,7 @@ atlas/
 ├── frontend/              # Next.js chat UI
 ├── mcp-server/            # MCP tool bridge for external AI agents
 ├── infrastructure/        # Postgres init, Nginx, prod compose
-├── docs/                  # Architecture document
+├── docs/                  # Architecture, API, database, deployment docs
 ├── .github/workflows/     # CI/CD pipeline
 ├── docker-compose.yaml
 ├── README.md
@@ -178,3 +178,18 @@ See [CLAUDE.md](./CLAUDE.md) and [AGENTS.md](./AGENTS.md) for agent configuratio
 ## License
 
 MIT
+
+## Knowledge Gaps & Improvement
+
+Atlas tracks questions that could not be answered from internal sources in `logs/knowledge_gaps.jsonl`.
+
+View recent gaps via API:
+```
+GET /knowledge-gaps/
+```
+
+### Roadmap Improvement
+- [ ] Integrasi ERP untuk real-time sales data
+- [ ] Expand HR Handbook dengan prosedur cuti lengkap per departemen
+- [ ] Web search enhancement dengan dedicated search API
+- [ ] Dashboard knowledge gap analytics untuk tim HR/KM

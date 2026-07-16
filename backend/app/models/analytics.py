@@ -25,3 +25,13 @@ class Department(AnalyticsBase):
     name = Column(String(100), nullable=False, unique=True)
     budget = Column(Numeric(12, 2), nullable=False)
     headcount = Column(Integer, default=0)
+
+
+class Sales(AnalyticsBase):
+    __tablename__ = "sales"
+
+    id = Column(Integer, primary_key=True)
+    quarter = Column(String(10), nullable=False)
+    year = Column(Integer, nullable=False)
+    total_amount = Column(Numeric(15, 2), nullable=False)
+    region = Column(String(50), nullable=False)

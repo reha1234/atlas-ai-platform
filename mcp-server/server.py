@@ -125,6 +125,25 @@ async def web_search(query: str) -> str:
 
 
 @mcp.tool()
+async def get_sales_quarter(quarter: str, year: int) -> str:
+    """Get sales/revenue data for a specific quarter and year.
+
+    Args:
+        quarter: Quarter identifier, e.g. Q1, Q2, Q3, Q4.
+        year: Year, e.g. 2026.
+    """
+    data = await _get(f"/analytics/sales/{quarter.upper()}/{year}")
+    lines = [
+        f"Sales {data['quarter']} {data['year']}: Rp {data['total_amount']:,.0f}",
+        "",
+        "By region:",
+    ]
+    for r in data.get("regions", []):
+        lines.append(f"- {r['region']}: Rp {r['total_amount']:,.0f}")
+    return "\n".join(lines)
+
+
+@mcp.tool()
 async def health_check() -> str:
     """Check if the Atlas backend API is healthy and reachable."""
     data = await _get("/health")

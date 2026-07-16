@@ -27,7 +27,7 @@ jobs:
         run: pip install -r backend/requirements.txt
 
       - name: Run unit tests
-        run: pytest backend/tests/test_rag.py backend/tests/test_schemas.py backend/tests/test_web_search.py -v
+        run: pytest backend/tests/test_rag.py backend/tests/test_schemas.py backend/tests/test_web_search.py backend/tests/test_intent.py backend/tests/test_fallback.py backend/tests/test_gap_logger.py -v
 
   integration-test:
     name: Integration Tests
