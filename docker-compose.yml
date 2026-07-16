@@ -1,0 +1,47 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: atlas-postgres
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: atlas123
+      POSTGRES_DB: atlas_db
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:8
+
+    container_name: atlas-redis
+
+    restart: unless-stopped
+
+    ports:
+      - "6379:6379"
+
+  chromadb:
+    image: chromadb/chroma:latest
+
+    container_name: atlas-chromadb
+
+    restart: unless-stopped
+
+    ports:
+      - "8001:8000"
+
+    volumes:
+      - chroma_data:/chroma/chroma
+
+volumes:
+  postgres_data:
+
+  chroma_data:
