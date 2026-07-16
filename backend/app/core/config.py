@@ -12,6 +12,14 @@ class Settings(BaseSettings):
 
     openai_api_key: str = ""
 
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.0-flash"
+
+    groq_api_key: str = ""
+    groq_model: str = "llama-3.3-70b-versatile"
+
+    llm_provider: str = "groq"
+
     chroma_host: str = "http://localhost:8001"
 
     model_config = SettingsConfigDict(

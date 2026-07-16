@@ -43,6 +43,7 @@ The current implementation includes:
 - Knowledge Base Retrieval (Markdown Documents)
 - PostgreSQL Data Analytics
 - External Web Search
+- MCP Server (AI Tool Bridge)
 - REST API
 - Docker-based Deployment
 
@@ -265,6 +266,58 @@ Provides additional information when internal knowledge is insufficient.
 
 This prevents hallucination while expanding AI knowledge.
 
+---
+
+### MCP Server (Model Context Protocol)
+
+The MCP Server exposes Atlas backend capabilities as standardized tools for external AI agents such as Cursor, Claude Desktop, or custom agent frameworks.
+
+Responsibilities:
+
+- Expose knowledge search as an MCP tool
+- Expose PostgreSQL analytics queries as MCP tools
+- Expose web search as an MCP tool
+- Act as a bridge between AI agents and the Atlas REST API
+
+Why MCP:
+
+- Standardized protocol for AI tool integration (Anthropic MCP specification)
+- Allows external agents to access company data without custom SDKs
+- Decouples AI client from backend implementation details
+- Enables future integration with enterprise AI workflows
+
+Communication:
+
+- Transport: stdio (standard input/output) when run as a subprocess
+- Protocol: JSON-RPC 2.0 over MCP
+- Backend proxy: HTTP REST calls to FastAPI (`BACKEND_URL`)
+
+Available MCP Tools:
+
+| Tool | Backend Endpoint | Purpose |
+| ---- | ---------------- | ------- |
+| `search_knowledge` | `POST /knowledge/search` | RAG retrieval from ChromaDB |
+| `get_analytics_summary` | `GET /analytics/summary` | Company-wide analytics |
+| `get_department_employees` | `GET /analytics/departments/{dept}/employees` | Department roster |
+| `web_search` | `POST /search/` | External web search |
+| `health_check` | `GET /health` | Backend health status |
+
+```mermaid
+flowchart LR
+    AGENT["External AI Agent\n(Cursor / Claude Desktop)"]
+    MCP["MCP Server\n(stdio transport)"]
+    API["FastAPI Backend"]
+    PG[("PostgreSQL")]
+    CHROMA[("ChromaDB")]
+    WEB["Web Search"]
+
+    AGENT -->|"MCP JSON-RPC"| MCP
+    MCP -->|"HTTP REST"| API
+    API --> PG
+    API --> CHROMA
+    API --> WEB
+```
+
 # 6. Communication Protocol
 
 Atlas uses different communication protocols depending on the interaction between components.
@@ -279,6 +332,8 @@ Atlas uses different communication protocols depending on the interaction betwee
 | Backend  | LLM Provider        | HTTPS               | JSON        | AI Response Generation |
 | Backend  | External Web Search | HTTPS               | JSON        | External Knowledge     |
 | Worker   | ChromaDB            | HTTP REST           | JSON        | Document Indexing      |
+| AI Agent | MCP Server          | MCP (stdio)         | JSON-RPC    | Tool Invocation        |
+| MCP Server | FastAPI Backend   | HTTP REST           | JSON        | Proxy to Backend APIs  |
 
 # 7. Technology Decisions
 
@@ -290,8 +345,9 @@ Atlas uses different communication protocols depending on the interaction betwee
 | ChromaDB        | Vector Database      | Lightweight vector database optimized for Retrieval-Augmented Generation (RAG).                                 |
 | Redis           | In-Memory Cache      | Improves response time by caching frequently accessed data and reducing repeated computations.                  |
 | Celery          | Background Worker    | Handles asynchronous document indexing and future background jobs.                                              |
+| MCP Server      | AI Tool Bridge       | Standardizes external AI agent access to knowledge, analytics, and web search via Model Context Protocol.       |
 | Docker          | Containerization     | Provides consistent development and deployment environments.                                                    |
-| OpenAI / Ollama | Large Language Model | Generates natural language responses while supporting both cloud and local deployment options.                  |
+| Groq (Llama 3.3)| Large Language Model | Generates natural language responses with fast inference and cost-effective API pricing.                        |
 
 # 8. AI Workflow
 

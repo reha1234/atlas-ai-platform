@@ -8,6 +8,7 @@ from sqlalchemy import Text
 
 from sqlalchemy.orm import Mapped
 from sqlalchemy.orm import mapped_column
+from sqlalchemy.orm import relationship
 
 from app.db.database import Base
 
@@ -22,7 +23,7 @@ class Message(Base):
     )
 
     conversation_id: Mapped[str] = mapped_column(
-        ForeignKey("conversations.id"),
+        ForeignKey("conversations.id", ondelete="CASCADE"),
     )
 
     role: Mapped[str] = mapped_column(

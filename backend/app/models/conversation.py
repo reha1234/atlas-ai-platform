@@ -6,6 +6,7 @@ from sqlalchemy import String
 
 from sqlalchemy.orm import Mapped
 from sqlalchemy.orm import mapped_column
+from sqlalchemy.orm import relationship
 
 from app.db.database import Base
 
@@ -26,4 +27,11 @@ class Conversation(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime,
         default=datetime.utcnow,
+    )
+
+    messages: Mapped[list["Message"]] = relationship(
+        "Message",
+        backref="conversation",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
     )
