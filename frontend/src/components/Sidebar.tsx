@@ -60,13 +60,19 @@ export function Sidebar({
                   <MessageSquare className="h-4 w-4 shrink-0" />
                   <span className="flex-1 truncate">{conv.title}</span>
                   <button
+                    type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       onDelete(conv.id);
                     }}
-                    className="opacity-0 transition group-hover:opacity-100"
+                    title="Delete conversation"
+                    className={`shrink-0 rounded-md p-1.5 text-gray-400 transition hover:bg-red-50 hover:text-red-500 ${
+                      activeId === conv.id
+                        ? "opacity-100"
+                        : "opacity-0 group-hover:opacity-100"
+                    }`}
                   >
-                    <Trash2 className="h-3.5 w-3.5 text-gray-400 hover:text-red-500" />
+                    <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </li>
